@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="mainContainer" spacing="20" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.NeuralNetworkController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Заголовок -->
+    <Label text="Простая Нейронная Сеть" style="-fx-font-weight: bold;">
+        <font>
+            <Font size="24.0" />
+        </font>
+    </Label>
+
+    <!-- Описание -->
+    <Label text="Введите два числа для передачи через нейронную сеть" wrapText="true" />
+
+    <!-- Секция ввода данных -->
+    <VBox spacing="10">
+        <Label text="Входные данные:" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Вход 1:" />
+            <TextField fx:id="input1Field" prefWidth="100" />
+            <Label text="Вход 2:" />
+            <TextField fx:id="input2Field" prefWidth="100" />
+            <Button fx:id="calculateButton" text="Рассчитать" onAction="#calculateResult" />
+        </HBox>
+    </VBox>
+
+    <!-- Результат -->
+    <VBox spacing="10">
+        <Label text="Результат работы сети:" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        <Label fx:id="resultLabel" wrapText="true" />
+    </VBox>
+
+    <!-- Разделитель -->
+    <Separator />
+
+    <!-- Тест функции потерь -->
+    <VBox spacing="10">
+        <Label text="Тест функции потерь (MSE):" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        <Button fx:id="testMSEButton" text="Тест MSE" onAction="#testMSE" prefWidth="100" />
+        <Label fx:id="mseLabel" wrapText="true" />
+    </VBox>
+
+    <!-- Разделитель -->
+    <Separator />
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Информация о нейронной сети:" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        <TextArea fx:id="networkInfoArea" editable="false" wrapText="true" prefRowCount="8"
+                  style="-fx-background-color: #f5f5f5; -fx-border-color: #ddd;" />
+    </VBox>
+</VBox>
